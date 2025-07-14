@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>checout</title>
+</head>
+
+<body>
+    <h1>This is checkout page</h1>
+
+
+    {% for item in cart %}
+    <div class="container text-center">
+        <div class="row">
+            <div class="col">
+                item id : {{item.id}}
+            </div>
+            <div class="col">
+                item name : {{item.name}}
+            </div>
+            <div class="col">
+                 price : {{item.price}}
+            </div>
+            <div class="col">
+                 QTY : {{item.qty}}
+            </div>
+            <div class="col">
+                Total : {{item.total}}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+    <form method="post">
+        <label >Total amount : {{totalamount}}</label>
+        <input name="user_name" value="{{userinfo.name}}" placeholder="enter your name">
+        <input name="user_phone" value="{{userinfo.phone}}" placeholder="enter your phone">
+        <input name="user_address" placeholder="enter your address">
+
+        <button type="submit" class="btn btn-primary">Checkout</button>
+
+
+</body>
+
+</html>
